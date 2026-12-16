@@ -17,7 +17,7 @@
 <br><br><br><br>
 
 <p align="center">
-  <img src="assets/logo/AsiaLogo.png" width="200" alt="Asia Logo.">
+  <img src="assets/logo/AsiaLogo.png" width="100" alt="Asia Logo.">
 </p>
 
 <h1 align="center">
