@@ -21,8 +21,10 @@
 
 <div align="center">
 
-[Project Structure](#project-structure) ·
 [Architecture](#architecture) ·
+[Project Structure](#project-structure) ·
+[Technologies Used](#technologies-used) ·
+[Roadmap](#roadmap) ·
 [Baseboard](#baseboard)
 
 </div> <br><br>
@@ -32,7 +34,7 @@
 
 <br><br><br>
 
-## Architecture
+## Architecture:
 
 <br> The project is divided into two main programs with clearly defined responsibilities: <br><br>
 
@@ -79,6 +81,26 @@ A C++ application for Linux that listens for network connections, receives comma
 └── README.md
 ```
 
+<br><br><br>
+
+## Technologies Used:
+
+- **Language:** C++.
+- **Operating System:** Linux.
+- **Networking:** POSIX Headers / IP-based communication.
+- **Command Architecture:** Function dispatch for command extensibility.
+- **Build System:** CMake and Makefile.
+
+<br><br><br>
+
+## Roadmap:
+
+- [x] Object-oriented base structure and build pipeline (`CMake` / `Makefile`)
+- [x] Function dispatch pattern for commands
+- [x] Local client-server communication via network
+- [x] Remote communication via IP address and initial creation of repository directories
+- [ ] Authentication and access control via database for uploading and modifying files from the client side
+
 <br><br><br><br>
 
 <a id="baseboard"></a>
@@ -103,8 +125,10 @@ A C++ application for Linux that listens for network connections, receives comma
 <div align="center">
 
 [Home](#home) ·
+[Architecture](#architecture) ·
 [Project Structure](#project-structure) ·
-[Architecture](#architecture)
+[Technologies Used](#technologies-used) ·
+[Roadmap](#roadmap)
 
 </div> <br><br>
 
