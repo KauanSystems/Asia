@@ -22,6 +22,7 @@
 <div align="center">
 
 [Project Structure](#project-structure) ·
+[Architecture](#architecture) ·
 [Baseboard](#baseboard)
 
 </div> <br><br>
@@ -33,7 +34,7 @@
 
 ## Architecture
 
-<br> The project is divided into two main programs with clearly defined responsibilities: <br>
+<br> The project is divided into two main programs with clearly defined responsibilities: <br><br>
 
 ### Client Program (Asia):
 A C++ command-line application for Linux responsible for capturing user intent, formatting commands, and sending them to a remote server via an IP address. It acts as an interface for issuing commands—such as requests to create directories for repositories—without handling direct execution on the remote file system or the full logic for version control. <br><br>
@@ -102,7 +103,8 @@ A C++ application for Linux that listens for network connections, receives comma
 <div align="center">
 
 [Home](#home) ·
-[Project Structure](#project-structure)
+[Project Structure](#project-structure) ·
+[Architecture](#architecture)
 
 </div> <br><br>
 
