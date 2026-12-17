@@ -33,10 +33,10 @@
 
 ## Architecture
 
-The project is divided into two main programs with clearly defined responsibilities: <br>
+<br> The project is divided into two main programs with clearly defined responsibilities: <br>
 
 ### Client Program (Asia):
-A C++ command-line application for Linux responsible for capturing user intent, formatting commands, and sending them to a remote server via an IP address. It acts as an interface for issuing commands—such as requests to create directories for repositories—without handling direct execution on the remote file system or the full logic for version control. <br>
+A C++ command-line application for Linux responsible for capturing user intent, formatting commands, and sending them to a remote server via an IP address. It acts as an interface for issuing commands—such as requests to create directories for repositories—without handling direct execution on the remote file system or the full logic for version control. <br><br>
 
 ### <a href="https://github.com/KauanSystems/ToryShark">Server Program (ToryShark):</a>
 A C++ application for Linux that listens for network connections, receives commands sent by the client, interprets the requests, and performs the corresponding operations within the server environment—such as creating repository directories. It establishes the foundation for receiving and dispatching network-based commands, providing a basis for future development toward storage and version control.
