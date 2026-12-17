@@ -2,11 +2,14 @@
 #include <cstring>
 #include <iostream>
 #include <string>
+#include <cstdlib>
 
 // Unix.
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
 
 // Program.
 #include <registry.h>
@@ -17,7 +20,7 @@ namespace {
 
     int Send(Program::Args args) {
         if (args.size() < 1 || args[0] == nullptr || args[0][0] == '\0') {
-            std::cerr << "Use: " << PROJECT_NAME << " <repo_name> [socket_path].\n";
+            std::cerr << "Use: " << PROJECT_NAME << " <repo_name> [server_ip] [port].\n";
             return 1;
         }
 
@@ -27,29 +30,42 @@ namespace {
             return 1;
         }
 
-        // O caminho do socket é opcional.
-        std::string sock_path = "/run/toryshark/toryshark.sock";
+        // IP e porta opcionais.
+        std::string server_ip = "127.0.0.1";
+        uint16_t port = 8080;
+
         if (args.size() >= 2 && args[1] != nullptr && args[1][0] != '\0') {
-            sock_path = args[1];
+            server_ip = args[1];
+        }
+        if (args.size() >= 3 && args[2] != nullptr && args[2][0] != '\0') {
+            char* end_ptr = nullptr;
+            errno = 0;
+            long parsed_port = std::strtol(args[2], &end_ptr, 10);
+            if (errno != 0 || end_ptr == args[2] || *end_ptr != '\0' || parsed_port <= 0 || parsed_port > 65535) {
+                std::cerr << "Error: Invalid port number '" << args[2] << "'.\n";
+                return 1;
+            }
+            port = static_cast<uint16_t>(parsed_port);
         }
 
-        int fd = ::socket(AF_UNIX, SOCK_STREAM, 0);
+        int fd = ::socket(AF_INET, SOCK_STREAM, 0);
         if (fd < 0) {
             std::cerr << "socket() failed: " << std::strerror(errno) << "\n";
             return 1;
         }
 
-        sockaddr_un addr{};
-        addr.sun_family = AF_UNIX;
-        if (sock_path.size() >= sizeof(addr.sun_path)) {
-            std::cerr << "Socket path is invalid or too long.\n";
+        sockaddr_in addr{};
+        addr.sin_family = AF_INET;
+        addr.sin_port = htons(port);
+
+        if (::inet_pton(AF_INET, server_ip.c_str(), &addr.sin_addr) <= 0) {
+            std::cerr << "Invalid IPv4 address: " << server_ip << "\n";
             ::close(fd);
             return 1;
         }
-        std::strncpy(addr.sun_path, sock_path.c_str(), sizeof(addr.sun_path) - 1);
 
         if (::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0) {
-            std::cerr << "Failed to connect to " << sock_path 
+            std::cerr << "Failed to connect to " << server_ip << ":" << port
                     << " (Is the server running?): " << std::strerror(errno) << "\n";
             ::close(fd);
             return 1;

@@ -10,7 +10,7 @@
 </h1> <br>
 
 <p align="center">
-  Built with C++ Simple, Modern, and Powerful. <br><br>
+  A Dedicated client application for the ToryShark version control system. <br> Developed in C++, with a focus on performance, simplicity, and reliability. <br><br>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 </div> <br><br>
 
 > [!IMPORTANT]
-> ...
+> Asia still under development.
 
 <br><br><br><br><br><br>
 
