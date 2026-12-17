@@ -101,7 +101,7 @@ A C++ application for Linux that listens for network connections, receives comma
 - [x] Remote communication via IP address and initial creation of repository directories
 - [ ] Authentication and access control via database for uploading and modifying files from the client side
 
-<br><br><br><br>
+<br><br><br><br><br>
 
 <a id="baseboard"></a>
 <p align="center">
