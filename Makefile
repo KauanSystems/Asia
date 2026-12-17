@@ -1,6 +1,7 @@
-PROJECT_NAME ?= asia
-BUILD_DIR := build
-BINARY_DIR := cmake_files
+PROJECT_NAME 	?= asia
+BUILD_DIR 		:= build
+BINARY_DIR 		:= cmake_files
+REPO_DIR		:= /var/lib/toryshark
 
 -include $(BUILD_DIR)/$(BINARY_DIR)/makefile.env
 
@@ -18,4 +19,11 @@ rm clean:
 	rm -rf $(BUILD_DIR)
 
 t test:
-	./$(BUILD_DIR)/$(PROJECT_NAME).$(PROJECT_VERSION)/$(PROJECT_NAME) -s
+	# teste criação de repositorio.
+	./$(BUILD_DIR)/$(PROJECT_NAME).$(PROJECT_VERSION)/$(PROJECT_NAME) -s repo_A
+	./$(BUILD_DIR)/$(PROJECT_NAME).$(PROJECT_VERSION)/$(PROJECT_NAME) -s repo_B
+	./$(BUILD_DIR)/$(PROJECT_NAME).$(PROJECT_VERSION)/$(PROJECT_NAME) -s repo_C
+	./$(BUILD_DIR)/$(PROJECT_NAME).$(PROJECT_VERSION)/$(PROJECT_NAME) -s repo_D
+
+s status:
+	tree $(REPO_DIR)
